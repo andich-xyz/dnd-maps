@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3 uid="uid://cmktrsjqdmdb8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bh4hb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[resource]
+BoxContainer/constants/separation = 0
+GridContainer/constants/h_separation = 0
+GridContainer/constants/v_separation = 0
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_bh4hb")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxEmpty_bh4hb")
+TabContainer/styles/tab_focus = SubResource("StyleBoxEmpty_bh4hb")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxEmpty_bh4hb")
+TabContainer/styles/tab_selected = SubResource("StyleBoxEmpty_bh4hb")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxEmpty_bh4hb")

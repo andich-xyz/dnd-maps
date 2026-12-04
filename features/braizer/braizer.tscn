@@ -1,0 +1,1162 @@
+[gd_scene format=3 uid="uid://b3qopyfi2t5bd"]
+
+[ext_resource type="Script" uid="uid://ddqu7t3ci3t7e" path="res://features/braizer/braizer.gd" id="1_rtmr2"]
+[ext_resource type="Texture2D" uid="uid://c1h47ai1h5adu" path="res://features/braizer/assets/braizer_canvas_texture.tres" id="1_ys55k"]
+[ext_resource type="Texture2D" uid="uid://ma226lqaebye" path="res://features/braizer/assets/braizer_fire.png" id="2_rtmr2"]
+[ext_resource type="Script" uid="uid://cxomdqqubjnxw" path="res://features/flickering_light/flickering_light.gd" id="3_o8ipd"]
+
+[sub_resource type="Gradient" id="Gradient_rtmr2"]
+offsets = PackedFloat32Array(0.2909699, 0.7424749)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o8ipd"]
+gradient = SubResource("Gradient_rtmr2")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_xm460"]
+offsets = PackedFloat32Array(0.2909699, 0.7424749)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y5nue"]
+gradient = SubResource("Gradient_xm460")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_o8ipd"]
+offsets = PackedFloat32Array(0.08695652, 0.53177255, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mlh35"]
+gradient = SubResource("Gradient_o8ipd")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_o8ipd"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_rtmr2"]
+curve = SubResource("Curve_o8ipd")
+
+[sub_resource type="Curve" id="Curve_avwts"]
+_data = [Vector2(0, 0.6666666), 0.0, 0.0, 0, 0, Vector2(0.4661922, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_058tw"]
+curve = SubResource("Curve_avwts")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_grs04"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 113.6
+initial_velocity_max = 245.79999
+gravity = Vector3(0, 0, 0)
+scale_min = 0.0
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_058tw")
+emission_curve = SubResource("CurveTexture_rtmr2")
+turbulence_enabled = true
+turbulence_noise_strength = 0.61
+turbulence_noise_scale = 7.961
+turbulence_influence_min = 0.034
+turbulence_influence_max = 0.124000005
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5nue"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4n15s"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkiml"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ojd7"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qq6o"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xug4u"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywnck"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3agq6"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4qkg"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d242w"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hqad"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivjoa"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0hfa"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unpai"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1yhb"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00jrs"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sfdb"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5whkw"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xusc1"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv25k"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7nti"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtp6c"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmk5b"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy7wv"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ug6o"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nssjo"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aoayd"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihig1"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap53v"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3p5cv"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crkm7"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5syp"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kctgw"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5uet"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gk4k"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nijfs"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgit1"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkf0h"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7evwl"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtklw"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00145"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hf4r"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdc4e"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otv3k"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g13yn"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5td4"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d41q4"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fmh6"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7pr2"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thk6f"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qmxg"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygjj6"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdgce"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r18mu"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_il3jp"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l07v"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f31l"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(0, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u8ij"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(128, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eumy8"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(256, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eu4iq"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(384, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jttt"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(512, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1r88"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(640, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_naj8k"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(768, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcpoo"]
+atlas = ExtResource("2_rtmr2")
+region = Rect2(896, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mlh35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5nue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4n15s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkiml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ojd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qq6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xug4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywnck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3agq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4qkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d242w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hqad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivjoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0hfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unpai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1yhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00jrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5sfdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5whkw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xusc1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lv25k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7nti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtp6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmk5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy7wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ug6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nssjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aoayd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihig1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ap53v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3p5cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crkm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5syp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kctgw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5uet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gk4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nijfs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgit1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkf0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7evwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtklw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00145")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hf4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdc4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otv3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g13yn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5td4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d41q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fmh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7pr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thk6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qmxg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygjj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdgce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r18mu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_il3jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2l07v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f31l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u8ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eumy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eu4iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jttt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1r88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_naj8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcpoo")
+}],
+"loop": 1,
+"name": &"fire_1",
+"speed": 60.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_u4ynj"]
+offsets = PackedFloat32Array(0, 0.117056854, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9008746, 0.9008746, 0.9008746, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rc8dc"]
+gradient = SubResource("Gradient_u4ynj")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Animation" id="Animation_o8ipd"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fire:modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fire:modulate:g")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fire:modulate:b")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fire:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fire:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Glow:modulate:r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.98387474, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Glow:modulate:g")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.62808776, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Glow:modulate:b")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Glow:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Glow:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GPUParticles2D:amount_ratio")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GPUParticles2D:emitting")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("PointLight2D2:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("GPUParticles2D:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_avwts"]
+resource_name = "turn_off"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0, 0, -0.083333336, 0.33333334, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fire:modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.083333336, 0, 1, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fire:modulate:g")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.083333336, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fire:modulate:b")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.083333336, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fire:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.083333336, -0.16666667, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fire:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Glow:modulate:r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.98387474, -0.25, 0, 0.25, 0, 0.98, -0.083333336, 0.0006457865, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Glow:modulate:g")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.62808776, -0.25, 0, 0.25, 0, 0.6206667, -0.083333336, 0.0012368461, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Glow:modulate:b")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Glow:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.083333336, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Glow:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/11/type = "method"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Fire")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GPUParticles2D:amount_ratio")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.083333336, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("GPUParticles2D:emitting")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("GPUParticles2D:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("PointLight2D2:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_rtmr2"]
+resource_name = "turn_on"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.083333336, 0.33333334, 0, 0, 2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fire:modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.083333336, 0, 0, 0, 1, 0, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fire:modulate:g")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, 0, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fire:modulate:b")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, 0, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fire:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, 0, 0, 0.083333336, -0.16666667),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fire:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Glow:modulate:r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.98, -0.083333336, 0.0006457865, 0, 0, 0.98387474, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Glow:modulate:g")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.6206667, -0.083333336, 0.0012368461, 0, 0, 0.62808776, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Glow:modulate:b")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.083333336, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Glow:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.083333336, 0.16666667, 0, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Glow:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "method"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Fire")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GPUParticles2D:emitting")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("GPUParticles2D:amount_ratio")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.083333336, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("PointLight2D2:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("GPUParticles2D:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_siyls"]
+_data = {
+&"RESET": SubResource("Animation_o8ipd"),
+&"turn_off": SubResource("Animation_avwts"),
+&"turn_on": SubResource("Animation_rtmr2")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mlh35"]
+radius = 102.10779
+
+[node name="Braizer" type="Node2D" unique_id=1929300364]
+script = ExtResource("1_rtmr2")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1937476226]
+scale = Vector2(13.370949, 13.370949)
+texture = SubResource("GradientTexture2D_o8ipd")
+metadata/_edit_lock_ = true
+
+[node name="BraizerBody" type="Sprite2D" parent="." unique_id=417194993]
+texture = ExtResource("1_ys55k")
+metadata/_edit_lock_ = true
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=1510603357]
+unique_name_in_owner = true
+modulate = Color(0.98387474, 0.62808776, 0, 1)
+scale = Vector2(11.649881, 11.649881)
+texture = SubResource("GradientTexture2D_y5nue")
+metadata/_edit_lock_ = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=467103286]
+unique_name_in_owner = true
+amount = 44
+texture = SubResource("GradientTexture2D_mlh35")
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_grs04")
+metadata/_edit_lock_ = true
+
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=501115695]
+unique_name_in_owner = true
+scale = Vector2(1.826, 1.826)
+sprite_frames = SubResource("SpriteFrames_mlh35")
+animation = &"fire_1"
+autoplay = "fire_1"
+frame_progress = 0.7417414
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=873691125]
+unique_name_in_owner = true
+scale = Vector2(1.6133333, 1.6133333)
+color = Color(1, 0.5123334, 0.23000002, 1)
+energy = 1.8041289
+range_item_cull_mask = 7
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_rc8dc")
+texture_scale = 50.0
+height = 115.0
+script = ExtResource("3_o8ipd")
+base_energy = 2.0
+amplitude = 1.0
+frequency = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1342101625]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_siyls")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1513431166]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=942525731]
+visible = false
+shape = SubResource("CircleShape2D_mlh35")

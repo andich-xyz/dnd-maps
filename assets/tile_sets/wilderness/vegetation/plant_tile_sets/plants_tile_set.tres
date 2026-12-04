@@ -1,0 +1,120 @@
+[gd_resource type="TileSet" format=3 uid="uid://blcdi0pfujwxv"]
+
+[ext_resource type="Texture2D" uid="uid://cmjvaafufiln2" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/ferns/ferns_canvas_texture.tres" id="1_c00ok"]
+[ext_resource type="Texture2D" uid="uid://b144nangcf0ol" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/plant_a/plant_a_canvas_texture.tres" id="2_c00ok"]
+[ext_resource type="Texture2D" uid="uid://b8vfq4emukmak" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/plant_c/plant_c_canvas_texture.tres" id="3_s50oe"]
+[ext_resource type="Texture2D" uid="uid://csd64iek4lj5r" path="res://assets/tile_sets/wilderness/vegetation/bushes_tile_set/bushes_canvas_texture.tres" id="5_c00ok"]
+[ext_resource type="Texture2D" uid="uid://wob01fh2ev4p" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/leaves/leaves_canvas_texture.tres" id="5_rknxr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rknxr"]
+texture = ExtResource("1_c00ok")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n7iln"]
+texture = ExtResource("2_c00ok")
+margins = Vector2i(60, 0)
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:1/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_daqtd"]
+texture = ExtResource("3_s50oe")
+margins = Vector2i(60, 0)
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:1/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wqoat"]
+polygon = PackedVector2Array(57, -55, -30, -42, -53, -14, -50, 57, 33, 65)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_n7iln"]
+polygon = PackedVector2Array(54.171707, -111.271614, -105.41521, -26.353806, -81.9896, 71.740906, 14.641006, 121.52031, 92.23831, 77.597305, 67.3486, 7.3204956, 80.52551, -36.60251)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_daqtd"]
+polygon = PackedVector2Array(-26.248016, -61.527657, -55.660004, -18.149994, -32.670006, 43.559998, 4.8399963, 62.920013, 58.08, 45.98001, 26.619995, -43.559998)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yuo8u"]
+polygon = PackedVector2Array(20.603302, -48.544754, -54.47171, -44.02896, -49.39145, 42.33554, 22.861206, 48.544754, 51.0849, 28.788162)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uh5ca"]
+polygon = PackedVector2Array(113.61023, -98.60511, -55.733322, -124.328186, -105.03587, -68.594864, -122.184586, 30.010239, -68.59485, 45.015366, -77.169205, 126.471756, 32.15384, 94.31792, 32, 0, 83.599976, -12.861542)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6mu7s"]
+polygon = PackedVector2Array(51, -44, -32, -32, -44, 48, 34, 56)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xxe1m"]
+polygon = PackedVector2Array(-7, -56, -51, -14, -3, 58, 59, 35)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_umity"]
+polygon = PackedVector2Array(-37.202774, -127.55241, -85.03493, -65.54776, -62.00464, 88.57805, 1.7715607, 131.09554, 100.97899, 72.634, 88.57805, -63.7762)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7imn6"]
+polygon = PackedVector2Array(-50.820007, -45.979996, -42.350006, 45.98001, 55.660004, 38.72, 35.089996, -49.61)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s50oe"]
+texture = ExtResource("5_c00ok")
+texture_region_size = Vector2i(170, 170)
+1:0/0 = 0
+1:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_daqtd")
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.917343, -46.280987, -47.933876, -10.743797, -1.6528931, 57.024796, 52.066116, 35.537186, 32, -21.487602)
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wqoat")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-41.322304, -31.404957, 48.76033, -47.93388, 29.752075, 53.71901, -49.58677, 44.628098)
+2:0/0 = 0
+2:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_yuo8u")
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-51.239662, -47.107433, -36.363625, 44.628098, 51.23967, 38.016525, 10.743805, -42.148758)
+3:0/0 = 0
+3:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_6mu7s")
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-41.322304, -31.404957, 48.76033, -47.93388, 29.752075, 53.71901, -49.58677, 44.628098)
+4:0/0 = 0
+4:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_xxe1m")
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.917343, -46.280987, -47.933876, -10.743797, -1.6528931, 57.024796, 52.066116, 35.537186, 32, -21.487602)
+5:0/0 = 0
+5:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_7imn6")
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-51.239662, -47.107433, -36.363625, 44.628098, 51.23967, 38.016525, 10.743805, -42.148758)
+0:1/size_in_atlas = Vector2i(2, 2)
+0:1/0 = 0
+0:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_n7iln")
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(48.315308, -98.09471, -98.094696, -21.96151, -83.453705, 70.276794, 17.569214, 103.951096, 81.989624, 68.8127)
+2:1/size_in_atlas = Vector2i(2, 2)
+2:1/0 = 0
+2:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_uh5ca")
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-48.315292, -115.6639, -106.8793, -77.597305, -121.520294, 32.210205, -67.34859, 39.5307, -86.38191, 124.44852, -8.784607, 124.44852, 36.60251, 77.597305, 17.569183, 17.569206, 99.55879, -36.60251, 118.59212, -101.02292)
+4:1/size_in_atlas = Vector2i(2, 2)
+4:1/0 = 0
+4:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_umity")
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.210205, -112.73572, -84.917816, -77.59731, -89.310104, -35.138412, -67.3486, 5.8563995, -81.98961, 30.746094, -62.956314, 86.3819, -5.8563995, 125.9126, 99.55879, 70.276794, 71.74089, -7.320511, 99.55879, -60.028114, 42.458908, -99.558815)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ociju"]
+texture = ExtResource("5_rknxr")
+texture_region_size = Vector2i(170, 170)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+4:0/size_in_atlas = Vector2i(2, 2)
+4:0/0 = 0
+0:2/0 = 0
+2:2/0 = 0
+4:2/0 = 0
+
+[resource]
+tile_size = Vector2i(64, 64)
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_rknxr")
+sources/2 = SubResource("TileSetAtlasSource_n7iln")
+sources/3 = SubResource("TileSetAtlasSource_daqtd")
+sources/4 = SubResource("TileSetAtlasSource_s50oe")
+sources/5 = SubResource("TileSetAtlasSource_ociju")

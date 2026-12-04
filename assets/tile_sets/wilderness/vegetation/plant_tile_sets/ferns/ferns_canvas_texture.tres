@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://cmjvaafufiln2"]
+
+[ext_resource type="Texture2D" uid="uid://bnoqy18fihd7x" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/ferns/ferns_color.png" id="1_bnsgp"]
+[ext_resource type="Texture2D" uid="uid://bel67blr6vocl" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/ferns/ferns_normal.png" id="2_tfv3n"]
+[ext_resource type="Texture2D" uid="uid://u41y7aev7u03" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/ferns/ferns_specular.png" id="3_7ibaw"]
+
+[resource]
+diffuse_texture = ExtResource("1_bnsgp")
+normal_texture = ExtResource("2_tfv3n")
+specular_texture = ExtResource("3_7ibaw")

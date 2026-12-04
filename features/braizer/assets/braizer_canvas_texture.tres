@@ -1,0 +1,11 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://c1h47ai1h5adu"]
+
+[ext_resource type="Texture2D" uid="uid://c16rtg3q4un58" path="res://features/braizer/assets/braizer_color.png" id="1_4jjtm"]
+[ext_resource type="Texture2D" uid="uid://binhy1k030fqu" path="res://features/braizer/assets/braizer_normal.png" id="2_cqa34"]
+[ext_resource type="Texture2D" uid="uid://c0h2lb77xpv3i" path="res://features/braizer/assets/braizer_specular.png" id="3_ivacq"]
+
+[resource]
+diffuse_texture = ExtResource("1_4jjtm")
+normal_texture = ExtResource("2_cqa34")
+specular_texture = ExtResource("3_ivacq")
+specular_shininess = 0.0

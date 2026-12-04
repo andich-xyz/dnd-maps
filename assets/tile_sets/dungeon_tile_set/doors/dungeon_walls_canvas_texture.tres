@@ -1,0 +1,11 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://b6n35jk4g5ga"]
+
+[ext_resource type="Texture2D" uid="uid://d4bjcbw1a3s80" path="res://assets/tile_sets/dungeon_tile_set/doors/dungeon_doors_tile_set_color.png" id="1_78dfr"]
+[ext_resource type="Texture2D" uid="uid://c4kb6r26mg02t" path="res://assets/tile_sets/dungeon_tile_set/doors/dungeon_doors_tile_set_normal.png" id="2_j1l5a"]
+[ext_resource type="Texture2D" uid="uid://dnuo8h6ehsaun" path="res://assets/tile_sets/dungeon_tile_set/doors/dungeon_doors_tile_set_specular.png" id="3_m2v58"]
+
+[resource]
+diffuse_texture = ExtResource("1_78dfr")
+normal_texture = ExtResource("2_j1l5a")
+specular_texture = ExtResource("3_m2v58")
+specular_shininess = 0.0

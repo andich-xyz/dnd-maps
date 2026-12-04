@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://csvrt4x5w11m0"]
+
+[ext_resource type="Shader" uid="uid://b15m7o4w6s08r" path="res://features/grid/grid_lines.tres" id="1_8bqnu"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_8bqnu")
+shader_parameter/ColorParameter = Color(0, 0, 0, 1)
+shader_parameter/Size = Vector2(512, 512)
+shader_parameter/Interval = 32.0
+shader_parameter/Thickness = 0.065
+shader_parameter/Alpha = 1.0

@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://c07bv1f07paq3"]
+
+[ext_resource type="Texture2D" uid="uid://b1ksieqgtcbav" path="res://assets/terrain_textures/large_flagstone/large_flagstone_color.png" id="1_me245"]
+[ext_resource type="Texture2D" uid="uid://b252b42aqdp13" path="res://assets/terrain_textures/large_flagstone/large_flagstone_normal.png" id="2_mj5ta"]
+
+[resource]
+diffuse_texture = ExtResource("1_me245")
+normal_texture = ExtResource("2_mj5ta")

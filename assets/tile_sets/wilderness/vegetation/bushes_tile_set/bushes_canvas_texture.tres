@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://csd64iek4lj5r"]
+
+[ext_resource type="Texture2D" uid="uid://c65amnl25vteg" path="res://assets/tile_sets/wilderness/vegetation/bushes_tile_set/bushes_color.png" id="1_dssk0"]
+[ext_resource type="Texture2D" uid="uid://xniqnvi4hutv" path="res://assets/tile_sets/wilderness/vegetation/bushes_tile_set/bushes_normal.png" id="2_06w4h"]
+[ext_resource type="Texture2D" uid="uid://232k7r7mmk18" path="res://assets/tile_sets/wilderness/vegetation/bushes_tile_set/bushes_specular.png" id="3_ajh30"]
+
+[resource]
+diffuse_texture = ExtResource("1_dssk0")
+normal_texture = ExtResource("2_06w4h")
+specular_texture = ExtResource("3_ajh30")

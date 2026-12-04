@@ -1,0 +1,11 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://brvh7s3rdvm00"]
+
+[ext_resource type="Texture2D" uid="uid://b3of5o13v08ss" path="res://assets/terrain_textures/grass/grass_color.png" id="1_qhrhi"]
+[ext_resource type="Texture2D" uid="uid://bj2x0t5y6jy7a" path="res://assets/terrain_textures/grass/grass_normal.png" id="2_e7ayg"]
+[ext_resource type="Texture2D" uid="uid://cvxx4h4qql6cm" path="res://assets/terrain_textures/grass/grass_specular.png" id="3_e7ayg"]
+
+[resource]
+diffuse_texture = ExtResource("1_qhrhi")
+normal_texture = ExtResource("2_e7ayg")
+specular_texture = ExtResource("3_e7ayg")
+specular_shininess = 0.3
