@@ -13,7 +13,7 @@
 [ext_resource type="TileSet" uid="uid://dj18163sm1xui" path="res://assets/tile_sets/dungeon_tile_set/dungeon_tile_set.tres" id="6_uwo5h"]
 [ext_resource type="PackedScene" uid="uid://doyucvrk6xsva" path="res://features/door/door.tscn" id="7_c41aq"]
 [ext_resource type="PackedScene" uid="uid://b3qopyfi2t5bd" path="res://features/braizer/braizer.tscn" id="10_5xqwc"]
-[ext_resource type="Script" uid="uid://plcksf3gayo6" path="res://features/mouse_follow/mouse_follow.gd" id="11_xm460"]
+[ext_resource type="Script" uid="uid://plcksf3gayo6" path="res://features/ping_control/ping_control.gd" id="11_xm460"]
 
 [sub_resource type="Gradient" id="Gradient_4n15s"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -114,10 +114,6 @@ script = ExtResource("2_vkiml")
 
 [node name="PingControl" type="Node2D" parent="Controls" unique_id=451049957]
 script = ExtResource("11_xm460")
-
-[node name="Annotations" type="Sprite2D" parent="Controls/PingControl" unique_id=290331393]
-unique_name_in_owner = true
-centered = false
 
 [node name="CADCamera" type="Node2D" parent="Controls" unique_id=299209991]
 position = Vector2(2960, 2092)

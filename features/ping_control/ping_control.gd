@@ -4,18 +4,12 @@ extends Node2D
 
 @export var ping_radius: float = 100.0
 @export var ping_width: float = 10.0
-@onready var annotations: Sprite2D = %Annotations
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ping"):
 		ping()
 		get_viewport().set_input_as_handled()
-	
-	if event is InputEventMouseButton:
-		var mouse_button_event: InputEventMouseButton = event
-		if mouse_button_event.pressed:
-			annotations.position = get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect().position
 	
 	if event is InputEventMouseMotion:
 		var mouse_motion_event: InputEventMouseMotion = event
@@ -28,6 +22,7 @@ func ping() -> void:
 	ping_mark.position = get_world_mouse_position()
 	ping_mark.ping_radius = ping_radius
 	ping_mark.ping_width = ping_width
+	ping_mark.z_index = 4096
 	add_sibling(ping_mark)
 
 
