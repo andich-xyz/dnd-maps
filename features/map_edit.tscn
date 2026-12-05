@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b5xp3ma1qmbpv" path="res://assets/terrain_textures/marble_tiles/marble_tiles_canvas_texture.tres" id="4_y5nue"]
 [ext_resource type="Script" uid="uid://bdkax8ga5cpf4" path="res://features/grid/grid.gd" id="5_4ls5t"]
 [ext_resource type="Texture2D" uid="uid://bndssnmfqlrma" path="res://icon.svg" id="6_4ls5t"]
+[ext_resource type="Script" uid="uid://cpmyp118qtd8o" path="res://features/annotation_control/annotation_control.gd" id="6_6ojd7"]
 [ext_resource type="TileSet" uid="uid://dj18163sm1xui" path="res://assets/tile_sets/dungeon_tile_set/dungeon_tile_set.tres" id="6_uwo5h"]
 [ext_resource type="PackedScene" uid="uid://doyucvrk6xsva" path="res://features/door/door.tscn" id="7_c41aq"]
 [ext_resource type="PackedScene" uid="uid://b3qopyfi2t5bd" path="res://features/braizer/braizer.tscn" id="10_5xqwc"]
@@ -130,6 +131,9 @@ script = ExtResource("5_4ls5t")
 cell_size = 128.0
 map_size = Vector2i(48, 32)
 metadata/_custom_type_script = "uid://bdkax8ga5cpf4"
+
+[node name="AnnotationControl" type="Node2D" parent="Controls" unique_id=1011655398]
+script = ExtResource("6_6ojd7")
 
 [node name="Level" type="CanvasLayer" parent="." unique_id=1903435317]
 layer = 0
