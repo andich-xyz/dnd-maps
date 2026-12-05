@@ -19,10 +19,7 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 		var mouse_button_event: InputEventMouseButton = event
 		if mouse_button_event.button_index == MOUSE_BUTTON_LEFT \
 			and mouse_button_event.pressed:
-			if opened:
-				close()
-			else:
-				open()
+				opened = not opened
 
 
 func set_opened(_opened: bool) -> void:

@@ -92,6 +92,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="Gradient" id="Gradient_vkiml"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grs04"]
+gradient = SubResource("Gradient_vkiml")
+
 [node name="MapEdit" type="Node2D" unique_id=1176245049]
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1506038706]
@@ -170,8 +175,7 @@ texture_scale = 50.0
 height = 115.0
 
 [node name="Braizer" parent="Level/CanvasGroup" unique_id=1929300364 instance=ExtResource("10_5xqwc")]
-position = Vector2(3199, 2022)
-energy = 2.0
+position = Vector2(3200, 2048)
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Level" unique_id=1245665031]
 visible = false
@@ -201,3 +205,8 @@ shadow_filter = 2
 texture = SubResource("GradientTexture2D_mlh35")
 texture_scale = 6.39
 height = 115.0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=760120527]
+position = Vector2(-219, 163)
+texture = SubResource("GradientTexture2D_grs04")
+texture_scale = 7.25
