@@ -3,9 +3,8 @@ class_name Door
 extends Node2D
 
 
-@export_tool_button("Open") var tool_open: Callable = open
-@export_tool_button("Close") var tool_close: Callable = close
-var opened: bool = false
+@export var opened: bool = false:
+	set = set_opened
 @onready var area_2d: Area2D = %Area2D
 @onready var sprite_2d: Sprite2D = %Sprite2D
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
@@ -24,6 +23,16 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 				close()
 			else:
 				open()
+
+
+func set_opened(_opened: bool) -> void:
+	if animation_player.is_playing():
+		return
+	opened = _opened
+	if opened:
+		open()
+	else:
+		close()
 
 
 func open() -> void:
