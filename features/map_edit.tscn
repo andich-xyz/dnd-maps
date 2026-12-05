@@ -171,6 +171,7 @@ height = 115.0
 
 [node name="Braizer" parent="Level/CanvasGroup" unique_id=1929300364 instance=ExtResource("10_5xqwc")]
 position = Vector2(3199, 2022)
+energy = 2.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Level" unique_id=1245665031]
 visible = false

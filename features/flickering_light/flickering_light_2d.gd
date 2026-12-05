@@ -1,4 +1,5 @@
 @tool
+class_name FlickeringLight2D
 extends PointLight2D
 
 

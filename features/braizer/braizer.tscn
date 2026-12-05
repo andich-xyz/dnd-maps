@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ddqu7t3ci3t7e" path="res://features/braizer/braizer.gd" id="1_rtmr2"]
 [ext_resource type="Texture2D" uid="uid://c1h47ai1h5adu" path="res://features/braizer/assets/braizer_canvas_texture.tres" id="1_ys55k"]
 [ext_resource type="Texture2D" uid="uid://ma226lqaebye" path="res://features/braizer/assets/braizer_fire.png" id="2_rtmr2"]
-[ext_resource type="Script" uid="uid://cxomdqqubjnxw" path="res://features/flickering_light/flickering_light.gd" id="3_o8ipd"]
+[ext_resource type="Script" uid="uid://cxomdqqubjnxw" path="res://features/flickering_light/flickering_light_2d.gd" id="3_o8ipd"]
 
 [sub_resource type="Gradient" id="Gradient_rtmr2"]
 offsets = PackedFloat32Array(0.2909699, 0.7424749)
@@ -544,7 +544,7 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/path = NodePath("FlickeringLight2D:base_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -690,7 +690,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("PointLight2D2:visible")
+tracks/13/path = NodePath("FlickeringLight2D:visible")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -718,7 +718,7 @@ length = 0.5
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/path = NodePath("FlickeringLight2D:base_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -890,7 +890,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("PointLight2D2:visible")
+tracks/15/path = NodePath("FlickeringLight2D:visible")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -906,7 +906,7 @@ length = 0.5
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PointLight2D2:base_energy")
+tracks/0/path = NodePath("FlickeringLight2D:base_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1066,7 +1066,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("PointLight2D2:visible")
+tracks/14/path = NodePath("FlickeringLight2D:visible")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -1100,6 +1100,9 @@ radius = 102.10779
 
 [node name="Braizer" type="Node2D" unique_id=1929300364]
 script = ExtResource("1_rtmr2")
+energy = 2.0
+amplitude = 1.0
+frequency = 1.0
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1937476226]
 scale = Vector2(13.370949, 13.370949)
@@ -1131,14 +1134,14 @@ scale = Vector2(1.826, 1.826)
 sprite_frames = SubResource("SpriteFrames_mlh35")
 animation = &"fire_1"
 autoplay = "fire_1"
-frame_progress = 0.7417414
+frame_progress = 0.6584507
 metadata/_edit_lock_ = true
 
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=873691125]
+[node name="FlickeringLight2D" type="PointLight2D" parent="." unique_id=873691125]
 unique_name_in_owner = true
 scale = Vector2(1.6133333, 1.6133333)
 color = Color(1, 0.5123334, 0.23000002, 1)
-energy = 1.8041289
+energy = 2.3544307
 range_item_cull_mask = 7
 shadow_enabled = true
 shadow_filter = 2
