@@ -1,3 +1,4 @@
+@icon("res://assets/icons/node_info.res")
 class_name PingControl
 extends Node2D
 

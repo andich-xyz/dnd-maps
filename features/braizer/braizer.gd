@@ -1,4 +1,4 @@
-@tool
+@tool @icon("res://assets/icons/fire.svg")
 class_name Braizer
 extends Node2D
 

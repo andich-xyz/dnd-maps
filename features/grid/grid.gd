@@ -1,4 +1,4 @@
-@tool
+@tool @icon("res://assets/icons/grid_container.res")
 class_name Grid
 extends Node2D
 

@@ -1,4 +1,4 @@
-@tool
+@tool @icon("res://assets/icons/door.svg")
 class_name Door
 extends Node2D
 

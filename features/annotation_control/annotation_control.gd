@@ -1,3 +1,4 @@
+@icon("res://assets/icons/paint.res")
 class_name AnnotationControl
 extends Node2D
 
