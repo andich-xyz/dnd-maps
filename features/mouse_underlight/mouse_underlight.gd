@@ -2,6 +2,7 @@ class_name MouseUnderlight
 extends PointLight2D
 
 
+var active: bool
 var default_energy: float
 var energy_tween: Tween
 
@@ -12,16 +13,23 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		var mouse_motion_event: InputEventMouseMotion = event
-		if mouse_motion_event.alt_pressed:
-			position = get_world_mouse_position()
-	if event.is_action(&"mouse_underlight_turn_on"):
-		if event.is_pressed():
+	if event.is_action_pressed(&"activate_mouse_underlight"):
+		if not active:
 			turn_on()
 			position = get_world_mouse_position()
+			active = true
 		else:
 			turn_off()
+			active = false
+	elif event.is_action_pressed(&"ui_cancel"):
+		turn_off()
+		active = false
+	
+	if not active:
+		return
+	
+	if event is InputEventMouseMotion:
+		position = get_world_mouse_position()
 
 
 func turn_on() -> void:
