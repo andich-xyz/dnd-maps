@@ -13,6 +13,11 @@ extends Node2D
 	set = set_line_width
 
 
+func _ready() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group(&"grid")
+
+
 func index_to_addres(index: int) -> Vector2i:
 	return Vector2i(
 		index % map_size.x,

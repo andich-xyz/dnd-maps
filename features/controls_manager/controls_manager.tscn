@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://slhj61incp4l" path="res://features/controls_manager/controls_manager.gd" id="1_hsico"]
 [ext_resource type="Script" uid="uid://cduioidcwpkgj" path="res://features/mouse_underlight/mouse_underlight.gd" id="2_es8no"]
 [ext_resource type="Script" uid="uid://plcksf3gayo6" path="res://features/ping_control/ping_control.gd" id="3_tjdlq"]
-[ext_resource type="Script" uid="uid://ctephfyg00c0x" path="res://addons/cad_camera/cad_camera.gd" id="4_lsh31"]
-[ext_resource type="Script" uid="uid://bdkax8ga5cpf4" path="res://features/grid/grid.gd" id="5_olmwl"]
+[ext_resource type="Texture2D" uid="uid://rymg6xemed65" path="res://assets/icons/line.res" id="6_5v8vv"]
 [ext_resource type="Script" uid="uid://cpmyp118qtd8o" path="res://features/annotation_control/annotation_control.gd" id="6_7gba0"]
+[ext_resource type="Texture2D" uid="uid://ge16fxyyxguy" path="res://assets/icons/node.res" id="7_es8no"]
 [ext_resource type="Script" uid="uid://dosqku447xlrh" path="res://features/mouse_context/mouse_context.gd" id="7_t8kqi"]
+[ext_resource type="Texture2D" uid="uid://diqndda05fagi" path="res://assets/icons/collision_shape_2d.res" id="8_tjdlq"]
 
 [sub_resource type="Gradient" id="Gradient_4n15s"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -18,6 +19,9 @@ height = 16
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_4n15s"]
+allow_unpress = true
 
 [node name="ControlsManager" type="CanvasLayer" unique_id=1359315066]
 follow_viewport_enabled = true
@@ -39,25 +43,83 @@ script = ExtResource("2_es8no")
 [node name="PingControl" type="Node2D" parent="." unique_id=972252047]
 script = ExtResource("3_tjdlq")
 
-[node name="CADCamera" type="Node2D" parent="." unique_id=805524469]
-position = Vector2(2960, 2092)
-script = ExtResource("4_lsh31")
-metadata/_custom_type_script = "uid://ctephfyg00c0x"
-
-[node name="Grid" type="Node2D" parent="." unique_id=1659952871]
-script = ExtResource("5_olmwl")
-cell_size = 128.0
-map_size = Vector2i(48, 32)
-metadata/_custom_type_script = "uid://bdkax8ga5cpf4"
-
-[node name="AnnotationControl" type="Node2D" parent="." unique_id=1399642213 node_paths=PackedStringArray("grid")]
+[node name="AnnotationControl" type="Node2D" parent="." unique_id=1399642213]
 unique_name_in_owner = true
+top_level = true
 script = ExtResource("6_7gba0")
-grid = NodePath("../Grid")
 
 [node name="MouseContext" type="HBoxContainer" parent="." unique_id=197244941]
 unique_name_in_owner = true
-offset_right = 512.0
-offset_bottom = 512.0
 script = ExtResource("7_t8kqi")
 metadata/_custom_type_script = "uid://dosqku447xlrh"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1847849294]
+
+[node name="AnnotationControlCenter" type="HBoxContainer" parent="CanvasLayer" unique_id=1411650664]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/AnnotationControlCenter" unique_id=1561772407]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/AnnotationControlCenter/PanelContainer" unique_id=156792976]
+layout_mode = 2
+alignment = 1
+
+[node name="AnnotationButtonLine" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1057617171]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_4n15s")
+icon = ExtResource("6_5v8vv")
+icon_alignment = 1
+
+[node name="AnnotationButtonCircle" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=618273736]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_4n15s")
+icon = ExtResource("7_es8no")
+icon_alignment = 1
+
+[node name="AnnotationButtonRectangle" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1335485279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_4n15s")
+icon = ExtResource("8_tjdlq")
+icon_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/AnnotationControlCenter" unique_id=86352284]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/AnnotationControlCenter" unique_id=415379818]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2" unique_id=2031768640]
+layout_mode = 2
+alignment = 1
+
+[node name="AnnotationColorPickerButton" type="ColorPickerButton" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=326532808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+color = Color(1, 1, 1, 1)
+
+[node name="AnnotationWidthSpinBox" type="SpinBox" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=662864763]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -1.0
+max_value = 10.0
+step = 0.1
+value = -1.0
+allow_greater = true

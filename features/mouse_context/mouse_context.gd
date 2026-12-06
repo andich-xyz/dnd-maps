@@ -8,6 +8,7 @@ var controller: Node2D
 
 
 func _ready() -> void:
+	z_index = 1000
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hide()

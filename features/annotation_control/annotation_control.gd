@@ -3,9 +3,15 @@ class_name AnnotationControl
 extends Node2D
 
 
+signal shape_changed(new_shape: GDScript)
+signal started_drawing(annotation_primitive_2d: AnnotationPrimitive2D)
+signal finished_drawing(annotation_primitive_2d: AnnotationPrimitive2D)
+signal aborted_drawing
 signal request_mouse_icon(icon: Texture2D)
-@export var color: Color = Color.WHITE
-@export var width: float = -1
+@export var color: Color = Color.WHITE:
+	set = set_color
+@export var width: float = -1:
+	set = set_width
 @export var grid: Grid
 var shape: GDScript
 var annotation_primitive_2d: AnnotationPrimitive2D
@@ -17,6 +23,9 @@ var popup_panel: PopupPanel
 
 
 func _ready() -> void:
+	z_index = 1000
+	if not grid:
+		_get_grid.call_deferred()
 	popup_panel = PopupPanel.new()
 	popup_panel.size.x = 200
 	popup_panel.popup_hide.connect(_on_popup_hide)
@@ -42,23 +51,11 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not drawing:
 		if event.is_action_pressed(&"draw_line"):
-			if shape == AnnotationLine2D:
-				abort_drawing()
-			else:
-				shape = AnnotationLine2D
-				request_mouse_icon.emit(shape.get_icon())
+			set_active_shape(AnnotationLine2D)
 		elif event.is_action_pressed(&"draw_circle"):
-			if shape == AnnotationCircle2D:
-				abort_drawing()
-			else:
-				shape = AnnotationCircle2D
-				request_mouse_icon.emit(shape.get_icon())
+			set_active_shape(AnnotationCircle2D)
 		elif event.is_action_pressed(&"draw_rectangle"):
-			if shape == AnnotationRectangle2D:
-				abort_drawing()
-			else:
-				shape = AnnotationRectangle2D
-				request_mouse_icon.emit(shape.get_icon())
+			set_active_shape(AnnotationRectangle2D)
 		elif event.is_action_pressed(&"ui_cancel") and shape:
 			abort_drawing()
 	
@@ -99,9 +96,29 @@ func _draw() -> void:
 	)
 
 
+func set_active_shape(new_shape: GDScript) -> void:
+	if shape == new_shape:
+		abort_drawing()
+	else:
+		shape = new_shape
+	shape_changed.emit(shape)
+	var icon: Texture2D
+	if shape:
+		icon = shape.get_icon()
+	request_mouse_icon.emit(icon)
+
+
 func set_draw_position(_draw_position:  Vector2) -> void:
 	draw_position = _draw_position
 	queue_redraw()
+
+
+func set_color(_color: Color) -> void:
+	color = _color
+
+
+func set_width(_width: float) -> void:
+	width = _width
 
 
 func start_drawing(shape_position: Vector2) -> void:
@@ -121,6 +138,7 @@ func start_drawing(shape_position: Vector2) -> void:
 	undo_redo.add_do_reference(annotation_primitive_2d)
 	undo_redo.add_undo_method(remove_child.bind(annotation_primitive_2d))
 	undo_redo.commit_action()
+	started_drawing.emit(annotation_primitive_2d)
 
 
 func handle_drawing() -> void:
@@ -133,6 +151,7 @@ func end_drawing(shape_draw_position: Vector2) -> void:
 	drawing = false
 	annotation_primitive_2d.clicked.connect(_on_annotation_primitive_2d_clicked, CONNECT_APPEND_SOURCE_OBJECT)
 	annotation_primitive_2d.draw_control_position = shape_draw_position
+	finished_drawing.emit(annotation_primitive_2d)
 	annotation_primitive_2d = shape.new()
 
 
@@ -144,6 +163,8 @@ func abort_drawing() -> void:
 	if drawing:
 		drawing = false
 		undo_redo.undo()
+	
+	aborted_drawing.emit()
 
 
 func get_world_mouse_position() -> Vector2:
@@ -228,3 +249,7 @@ func _on_name_line_edit_text_changed(text: String, annotation_primitive: Annotat
 func _on_popup_panel_v_box_container_child_exiting_tree(child: Node) -> void:
 	if child.get_parent().get_child_count() == 1:
 		popup_panel.hide()
+
+
+func _get_grid() -> void:
+	grid = get_tree().get_first_node_in_group(&"grid")

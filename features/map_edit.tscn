@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://bjpc24cc86w1g"]
 
+[ext_resource type="Script" uid="uid://ctephfyg00c0x" path="res://addons/cad_camera/cad_camera.gd" id="2_2nnx4"]
 [ext_resource type="Texture2D" uid="uid://c07bv1f07paq3" path="res://assets/terrain_textures/large_flagstone/large_flagstone_canvas_texture.tres" id="2_4ls5t"]
 [ext_resource type="Texture2D" uid="uid://brvh7s3rdvm00" path="res://assets/terrain_textures/grass/grass_canvas_texture.tres" id="2_lpyhu"]
 [ext_resource type="PackedScene" uid="uid://ct65t1ebwjig1" path="res://features/controls_manager/controls_manager.tscn" id="2_xm460"]
 [ext_resource type="TileSet" uid="uid://l6jy1y10nr55" path="res://assets/tile_sets/wilderness/boulders/boulders_tile_set.tres" id="3_4ls5t"]
 [ext_resource type="TileSet" uid="uid://blcdi0pfujwxv" path="res://assets/tile_sets/wilderness/vegetation/plant_tile_sets/plants_tile_set.tres" id="4_4ls5t"]
 [ext_resource type="Texture2D" uid="uid://b5xp3ma1qmbpv" path="res://assets/terrain_textures/marble_tiles/marble_tiles_canvas_texture.tres" id="4_y5nue"]
+[ext_resource type="Script" uid="uid://bdkax8ga5cpf4" path="res://features/grid/grid.gd" id="5_4ls5t"]
 [ext_resource type="Texture2D" uid="uid://bndssnmfqlrma" path="res://icon.svg" id="6_4ls5t"]
 [ext_resource type="TileSet" uid="uid://dj18163sm1xui" path="res://assets/tile_sets/dungeon_tile_set/dungeon_tile_set.tres" id="6_uwo5h"]
 [ext_resource type="PackedScene" uid="uid://doyucvrk6xsva" path="res://features/door/door.tscn" id="7_c41aq"]
@@ -84,6 +86,17 @@ fill_to = Vector2(0.5, 0)
 [node name="BackgroundBackout" parent="." unique_id=1499897231 instance=ExtResource("16_1qq6o")]
 
 [node name="ControlsManager" parent="." unique_id=1359315066 instance=ExtResource("2_xm460")]
+
+[node name="Grid" type="Node2D" parent="ControlsManager" unique_id=1757436675]
+script = ExtResource("5_4ls5t")
+cell_size = 128.0
+map_size = Vector2i(48, 32)
+metadata/_custom_type_script = "uid://bdkax8ga5cpf4"
+
+[node name="CADCamera" type="Node2D" parent="ControlsManager" unique_id=674559153]
+position = Vector2(2960, 2092)
+script = ExtResource("2_2nnx4")
+metadata/_custom_type_script = "uid://ctephfyg00c0x"
 
 [node name="Level" type="CanvasLayer" parent="." unique_id=1903435317]
 layer = 0
