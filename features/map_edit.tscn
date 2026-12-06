@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://doyucvrk6xsva" path="res://features/door/door.tscn" id="7_c41aq"]
 [ext_resource type="PackedScene" uid="uid://b3qopyfi2t5bd" path="res://features/braizer/braizer.tscn" id="10_5xqwc"]
 [ext_resource type="Script" uid="uid://plcksf3gayo6" path="res://features/ping_control/ping_control.gd" id="11_xm460"]
+[ext_resource type="PackedScene" uid="uid://7j805n8ef3vr" path="res://features/background_backout/background_backout.tscn" id="16_1qq6o"]
 
 [sub_resource type="Gradient" id="Gradient_4n15s"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -215,3 +216,5 @@ height = 115.0
 position = Vector2(-219, 163)
 texture = SubResource("GradientTexture2D_grs04")
 texture_scale = 7.25
+
+[node name="BackgroundBackout" parent="." unique_id=1499897231 instance=ExtResource("16_1qq6o")]
