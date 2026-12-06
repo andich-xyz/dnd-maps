@@ -53,9 +53,10 @@ unique_name_in_owner = true
 script = ExtResource("7_t8kqi")
 metadata/_custom_type_script = "uid://dosqku447xlrh"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1847849294]
+[node name="UiCanvasLayer" type="CanvasLayer" parent="." unique_id=1847849294]
+unique_name_in_owner = true
 
-[node name="AnnotationControlCenter" type="HBoxContainer" parent="CanvasLayer" unique_id=1411650664]
+[node name="AnnotationControlCenter" type="HBoxContainer" parent="UiCanvasLayer" unique_id=1411650664]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -65,14 +66,14 @@ offset_bottom = 40.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/AnnotationControlCenter" unique_id=1561772407]
+[node name="PanelContainer" type="PanelContainer" parent="UiCanvasLayer/AnnotationControlCenter" unique_id=1561772407]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/AnnotationControlCenter/PanelContainer" unique_id=156792976]
+[node name="HBoxContainer" type="HBoxContainer" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer" unique_id=156792976]
 layout_mode = 2
 alignment = 1
 
-[node name="AnnotationButtonLine" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1057617171]
+[node name="AnnotationButtonLine" type="Button" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1057617171]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -81,7 +82,7 @@ button_group = SubResource("ButtonGroup_4n15s")
 icon = ExtResource("6_5v8vv")
 icon_alignment = 1
 
-[node name="AnnotationButtonCircle" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=618273736]
+[node name="AnnotationButtonCircle" type="Button" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=618273736]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -90,7 +91,7 @@ button_group = SubResource("ButtonGroup_4n15s")
 icon = ExtResource("7_es8no")
 icon_alignment = 1
 
-[node name="AnnotationButtonRectangle" type="Button" parent="CanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1335485279]
+[node name="AnnotationButtonRectangle" type="Button" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer/HBoxContainer" unique_id=1335485279]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -99,23 +100,23 @@ button_group = SubResource("ButtonGroup_4n15s")
 icon = ExtResource("8_tjdlq")
 icon_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/AnnotationControlCenter" unique_id=86352284]
+[node name="VSeparator" type="VSeparator" parent="UiCanvasLayer/AnnotationControlCenter" unique_id=86352284]
 layout_mode = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/AnnotationControlCenter" unique_id=415379818]
+[node name="PanelContainer2" type="PanelContainer" parent="UiCanvasLayer/AnnotationControlCenter" unique_id=415379818]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2" unique_id=2031768640]
+[node name="HBoxContainer" type="HBoxContainer" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer2" unique_id=2031768640]
 layout_mode = 2
 alignment = 1
 
-[node name="AnnotationColorPickerButton" type="ColorPickerButton" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=326532808]
+[node name="AnnotationColorPickerButton" type="ColorPickerButton" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=326532808]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 32)
 layout_mode = 2
 color = Color(1, 1, 1, 1)
 
-[node name="AnnotationWidthSpinBox" type="SpinBox" parent="CanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=662864763]
+[node name="AnnotationWidthSpinBox" type="SpinBox" parent="UiCanvasLayer/AnnotationControlCenter/PanelContainer2/HBoxContainer" unique_id=662864763]
 unique_name_in_owner = true
 layout_mode = 2
 min_value = -1.0

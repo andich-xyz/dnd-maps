@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var mouse_underlight: MouseUnderlight = %MouseUnderlight
 @onready var annotation_control: AnnotationControl = %AnnotationControl
 @onready var mouse_context: MouseContext = %MouseContext
+@onready var ui_canvas_layer: CanvasLayer = %UiCanvasLayer
 
 @onready var annotation_button_line: Button = %AnnotationButtonLine
 @onready var annotation_button_circle: Button = %AnnotationButtonCircle
@@ -27,6 +28,11 @@ func _ready() -> void:
 	annotation_color_picker_button.color_changed.connect(annotation_control.set_color)
 	annotation_control.width = annotation_width_spin_box.value
 	annotation_width_spin_box.value_changed.connect(annotation_control.set_width)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"hide_ui"):
+		ui_canvas_layer.visible = not ui_canvas_layer.visible
 
 
 func _on_annotation_control_shape_changed(new_shape: GDScript) -> void:
