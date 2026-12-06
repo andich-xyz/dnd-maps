@@ -3,6 +3,7 @@ class_name AnnotationControl
 extends Node2D
 
 
+signal request_mouse_icon(icon: Texture2D)
 @export var color: Color = Color.WHITE
 @export var width: float = -1
 @export var grid: Grid
@@ -10,18 +11,12 @@ var shape: GDScript
 var annotation_primitive_2d: AnnotationPrimitive2D
 var draw_position: Vector2:
 	set = set_draw_position
-var action_indicator: Sprite2D
 var drawing: bool = false
 var undo_redo: UndoRedo = UndoRedo.new()
 var popup_panel: PopupPanel
 
 
 func _ready() -> void:
-	action_indicator = Sprite2D.new()
-	action_indicator.offset = Vector2(16.0, -16.0)
-	add_child(action_indicator)
-	action_indicator.hide()
-	
 	popup_panel = PopupPanel.new()
 	popup_panel.size.x = 200
 	popup_panel.popup_hide.connect(_on_popup_hide)
@@ -51,22 +46,19 @@ func _unhandled_input(event: InputEvent) -> void:
 				abort_drawing()
 			else:
 				shape = AnnotationLine2D
-				action_indicator.texture = shape.get_icon()
-				action_indicator.visible = true
+				request_mouse_icon.emit(shape.get_icon())
 		elif event.is_action_pressed(&"draw_circle"):
 			if shape == AnnotationCircle2D:
 				abort_drawing()
 			else:
 				shape = AnnotationCircle2D
-				action_indicator.texture = shape.get_icon()
-				action_indicator.visible = true
+				request_mouse_icon.emit(shape.get_icon())
 		elif event.is_action_pressed(&"draw_rectangle"):
 			if shape == AnnotationRectangle2D:
 				abort_drawing()
 			else:
 				shape = AnnotationRectangle2D
-				action_indicator.texture = shape.get_icon()
-				action_indicator.visible = true
+				request_mouse_icon.emit(shape.get_icon())
 		elif event.is_action_pressed(&"ui_cancel") and shape:
 			abort_drawing()
 	
@@ -82,7 +74,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if drawing and is_instance_valid(annotation_primitive_2d):
 			handle_drawing()
 		if shape:
-			action_indicator.position = get_world_mouse_position()
 			draw_position = get_world_mouse_position()
 			if grid and Input.is_key_pressed(KEY_CTRL):
 				draw_position = draw_position.snapped(Vector2(grid.cell_size, grid.cell_size))
@@ -147,8 +138,7 @@ func end_drawing(shape_draw_position: Vector2) -> void:
 
 func abort_drawing() -> void:
 	shape = null
-	action_indicator.texture = null
-	action_indicator.visible = false
+	request_mouse_icon.emit(null)
 	queue_redraw()
 	
 	if drawing:
@@ -189,7 +179,10 @@ func _on_annotation_primitive_2d_clicked(clicked_primitive: AnnotationPrimitive2
 	clicked_primitive.tree_exiting.connect(control.queue_free)
 	if h_separator:
 		control.tree_exiting.connect(h_separator.queue_free)
-	
+	control.tree_exited.connect(func() -> void:
+		if not popup_panel.get_child(0).get_child_count() > 1:
+			popup_panel.hide()
+	)
 	popup_panel.show()
 
 

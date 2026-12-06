@@ -2,6 +2,8 @@ class_name MouseUnderlight
 extends PointLight2D
 
 
+signal request_mouse_icon(icon: Texture2D)
+const ACTIVE_ICON: Texture2D = preload("uid://c8msb7nmsgagi")
 var active: bool
 var default_energy: float
 var energy_tween: Tween
@@ -43,6 +45,7 @@ func turn_on() -> void:
 		default_energy,
 		0.15
 	).from_current()
+	request_mouse_icon.emit(ACTIVE_ICON)
 
 
 func turn_off() -> void:
@@ -56,6 +59,7 @@ func turn_off() -> void:
 		0.0,
 		0.4
 	).from_current()
+	request_mouse_icon.emit(null)
 
 
 func get_world_mouse_position() -> Vector2:

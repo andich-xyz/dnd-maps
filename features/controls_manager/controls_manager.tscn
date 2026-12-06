@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ct65t1ebwjig1"]
+
+[ext_resource type="Script" uid="uid://slhj61incp4l" path="res://features/controls_manager/controls_manager.gd" id="1_hsico"]
+[ext_resource type="Script" uid="uid://cduioidcwpkgj" path="res://features/mouse_underlight/mouse_underlight.gd" id="2_es8no"]
+[ext_resource type="Script" uid="uid://plcksf3gayo6" path="res://features/ping_control/ping_control.gd" id="3_tjdlq"]
+[ext_resource type="Script" uid="uid://ctephfyg00c0x" path="res://addons/cad_camera/cad_camera.gd" id="4_lsh31"]
+[ext_resource type="Script" uid="uid://bdkax8ga5cpf4" path="res://features/grid/grid.gd" id="5_olmwl"]
+[ext_resource type="Script" uid="uid://cpmyp118qtd8o" path="res://features/annotation_control/annotation_control.gd" id="6_7gba0"]
+[ext_resource type="Script" uid="uid://dosqku447xlrh" path="res://features/mouse_context/mouse_context.gd" id="7_t8kqi"]
+
+[sub_resource type="Gradient" id="Gradient_4n15s"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_058tw"]
+gradient = SubResource("Gradient_4n15s")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="ControlsManager" type="CanvasLayer" unique_id=1359315066]
+follow_viewport_enabled = true
+script = ExtResource("1_hsico")
+
+[node name="MouseUnderlight" type="PointLight2D" parent="." unique_id=2106186762]
+unique_name_in_owner = true
+scale = Vector2(10.21875, 10.21875)
+color = Color(1, 0.5123334, 0.23000002, 1)
+energy = 2.0
+range_item_cull_mask = 7
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_058tw")
+texture_scale = 6.39
+height = 115.0
+script = ExtResource("2_es8no")
+
+[node name="PingControl" type="Node2D" parent="." unique_id=972252047]
+script = ExtResource("3_tjdlq")
+
+[node name="CADCamera" type="Node2D" parent="." unique_id=805524469]
+position = Vector2(2960, 2092)
+script = ExtResource("4_lsh31")
+metadata/_custom_type_script = "uid://ctephfyg00c0x"
+
+[node name="Grid" type="Node2D" parent="." unique_id=1659952871]
+script = ExtResource("5_olmwl")
+cell_size = 128.0
+map_size = Vector2i(48, 32)
+metadata/_custom_type_script = "uid://bdkax8ga5cpf4"
+
+[node name="AnnotationControl" type="Node2D" parent="." unique_id=1399642213 node_paths=PackedStringArray("grid")]
+unique_name_in_owner = true
+script = ExtResource("6_7gba0")
+grid = NodePath("../Grid")
+
+[node name="MouseContext" type="HBoxContainer" parent="." unique_id=197244941]
+unique_name_in_owner = true
+offset_right = 512.0
+offset_bottom = 512.0
+script = ExtResource("7_t8kqi")
+metadata/_custom_type_script = "uid://dosqku447xlrh"

@@ -96,7 +96,12 @@ func build_controls(size: Vector2) -> Control:
 	
 	v_box_container.add_child(h_box_container)
 	
+	v_box_container = _build_controls(v_box_container)
 	return v_box_container
+
+
+func _build_controls(control: Control) -> Control:
+	return control
 
 
 static func get_icon() -> Texture2D:
