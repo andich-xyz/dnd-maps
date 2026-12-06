@@ -25,8 +25,21 @@ func _ready() -> void:
 	popup_panel = PopupPanel.new()
 	popup_panel.size.x = 200
 	popup_panel.popup_hide.connect(_on_popup_hide)
+	
 	var v_box_container: VBoxContainer = VBoxContainer.new()
 	v_box_container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v_box_container.child_exiting_tree.connect(_on_popup_panel_v_box_container_child_exiting_tree)
+	
+	var h_box_container: HBoxContainer = HBoxContainer.new()
+	h_box_container.name = "group_controls"
+	v_box_container.add_child(h_box_container)
+	
+	var clear_all_button: Button = Button.new()
+	clear_all_button.text = TranslationServer.translate("DELETE_ALL")
+	clear_all_button.icon = preload("uid://b0gj3qub1bcbp")
+	clear_all_button.pressed.connect(clear)
+	h_box_container.add_child(clear_all_button)
+	
 	popup_panel.add_child(v_box_container)
 	get_tree().root.add_child.call_deferred(popup_panel)
 
@@ -74,8 +87,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if grid and Input.is_key_pressed(KEY_CTRL):
 				draw_position = draw_position.snapped(Vector2(grid.cell_size, grid.cell_size))
 	
-	if not drawing:
-		return
 	if event.is_action_pressed(&"ui_cancel") and drawing:
 		abort_drawing()
 	if event.is_action_pressed(&"ui_undo"):
@@ -112,6 +123,7 @@ func start_drawing(shape_position: Vector2) -> void:
 	annotation_primitive_2d.draw_control_position = shape_position
 	annotation_primitive_2d.color = color
 	annotation_primitive_2d.width = width
+	annotation_primitive_2d.undo_redo = undo_redo
 	
 	undo_redo.create_action("Add shape: %s" % annotation_primitive_2d)
 	undo_redo.add_do_method(add_child.bind(annotation_primitive_2d))
@@ -150,6 +162,16 @@ func get_world_mouse_position() -> Vector2:
 	return get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_mouse_position()
 
 
+func clear() -> void:
+	undo_redo.create_action("Clear annotations")
+	for child: Node in get_children():
+		undo_redo.add_do_method(remove_child.bind(child))
+		undo_redo.add_undo_reference(child)
+		undo_redo.add_undo_method(add_child.bind(child))
+	undo_redo.commit_action()
+	clear_popup_panel()
+
+
 func _on_annotation_primitive_2d_clicked(clicked_primitive: AnnotationPrimitive2D) -> void:
 	abort_drawing()
 	popup_panel.position = get_viewport().get_mouse_position()
@@ -157,11 +179,16 @@ func _on_annotation_primitive_2d_clicked(clicked_primitive: AnnotationPrimitive2
 	
 	popup_panel.size = Vector2.ZERO
 	
+	var h_separator: HSeparator
 	if popup_panel.visible:
-		v_box_container.add_spacer(false)
+		h_separator = HSeparator.new()
+		v_box_container.add_child(h_separator)
 	
 	var control: Control = clicked_primitive.build_controls(Vector2(0.0, 32.0))
 	v_box_container.add_child(control)
+	clicked_primitive.tree_exiting.connect(control.queue_free)
+	if h_separator:
+		control.tree_exiting.connect(h_separator.queue_free)
 	
 	popup_panel.show()
 
@@ -179,7 +206,13 @@ func _on_popup_hide() -> void:
 		popup_panel.show.call_deferred()
 		return
 	
+	clear_popup_panel()
+
+
+func clear_popup_panel() -> void:
 	for child: Node in popup_panel.get_child(0).get_children():
+		if child is HBoxContainer and child.name == "group_controls":
+			continue
 		child.queue_free()
 	popup_panel.hide()
 
@@ -197,3 +230,8 @@ func _on_width_spin_box_value_changed(value: float, annotation_primitive: Annota
 
 func _on_name_line_edit_text_changed(text: String, annotation_primitive: AnnotationPrimitive2D) -> void:
 	annotation_primitive.annotation_name = text
+
+
+func _on_popup_panel_v_box_container_child_exiting_tree(child: Node) -> void:
+	if child.get_parent().get_child_count() == 1:
+		popup_panel.hide()
