@@ -132,8 +132,9 @@ cell_size = 128.0
 map_size = Vector2i(48, 32)
 metadata/_custom_type_script = "uid://bdkax8ga5cpf4"
 
-[node name="AnnotationControl" type="Node2D" parent="Controls" unique_id=1011655398]
+[node name="AnnotationControl" type="Node2D" parent="Controls" unique_id=1011655398 node_paths=PackedStringArray("grid")]
 script = ExtResource("6_6ojd7")
+grid = NodePath("../Grid")
 
 [node name="Level" type="CanvasLayer" parent="." unique_id=1903435317]
 layer = 0

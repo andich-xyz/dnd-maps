@@ -72,3 +72,20 @@ func set_line_width(_line_width: float) -> void:
 func set_color(_color: Color) -> void:
 	color = _color
 	queue_redraw()
+
+
+func position_to_addres_2d(_position: Vector2, _cell_size: float = cell_size) -> Vector2i:
+	return GridUtilities.position_to_addres_2d(_position, _cell_size)
+
+
+func addres_to_position_2d(_addres: Vector2i, _cell_size: float = cell_size) -> Vector2:
+	return GridUtilities.addres_to_position_2d(_addres, _cell_size)
+
+
+
+func position_to_addres_3d(_position: Vector3, _cell_size: float = cell_size) -> Vector2i:
+	return GridUtilities.position_to_addres_3d(_position, _cell_size)
+
+
+func addres_to_position_3d(_addres: Vector2, _cell_size: float = cell_size) -> Vector3:
+	return GridUtilities.addres_to_position_3d(_addres, _cell_size)

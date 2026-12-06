@@ -4,8 +4,11 @@ extends Node2D
 
 @export var color: Color = Color.WHITE
 @export var width: float = -1
+@export var grid: Grid
 var shape: GDScript
 var annotation_primitive_2d: AnnotationPrimitive2D
+var draw_position: Vector2:
+	set = set_draw_position
 var action_indicator: Sprite2D
 var drawing: bool = false
 var undo_redo: UndoRedo = UndoRedo.new()
@@ -36,22 +39,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			shape = null
 			action_indicator.texture = null
 			action_indicator.visible = false
+			queue_redraw()
+	
+	if shape:
+		draw_position = get_world_mouse_position()
+		if grid and Input.is_key_pressed(KEY_CTRL):
+			draw_position = draw_position.snapped(Vector2(grid.cell_size, grid.cell_size))
 	
 	if event is InputEventMouseButton:
 		var mouse_button_event: InputEventMouseButton = event
 		if mouse_button_event.button_index == MOUSE_BUTTON_LEFT:
-			var mouse_position: Vector2 = get_world_mouse_position()
 			if mouse_button_event.pressed:
-				start_drawing(mouse_position)
+				start_drawing(draw_position)
 			else:
-				end_drawing(mouse_position)
+				end_drawing(draw_position)
+	
 	
 	if event is InputEventMouseMotion:
 		if drawing and is_instance_valid(annotation_primitive_2d):
 			handle_drawing()
 		if shape:
 			action_indicator.position = get_world_mouse_position()
-	
 	
 	if not drawing:
 		return
@@ -61,6 +69,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		undo_redo.undo()
 	if event.is_action_pressed(&"ui_redo"):
 		undo_redo.redo()
+
+
+func _draw() -> void:
+	if not shape:
+		return
+	draw_circle(
+		draw_position,
+		5.0,
+		color,
+		true,
+		-1,
+		true
+	)
+
+
+func set_draw_position(_draw_position:  Vector2) -> void:
+	draw_position = _draw_position
+	queue_redraw()
 
 
 func start_drawing(shape_position: Vector2) -> void:
@@ -82,7 +108,7 @@ func start_drawing(shape_position: Vector2) -> void:
 
 
 func handle_drawing() -> void:
-	annotation_primitive_2d.draw_control_position = get_world_mouse_position()
+	annotation_primitive_2d.draw_control_position = draw_position
 
 
 func end_drawing(shape_draw_position: Vector2) -> void:
