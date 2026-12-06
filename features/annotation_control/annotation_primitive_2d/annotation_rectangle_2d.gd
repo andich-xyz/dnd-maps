@@ -17,3 +17,18 @@ func _draw() -> void:
 
 static func get_icon() -> Texture2D:
 	return preload("uid://diqndda05fagi")
+
+
+func construct_shape_2d() -> Shape2D:
+	return RectangleShape2D.new()
+
+
+func update_shape_2d() -> void:
+	if not is_node_ready():
+		await ready
+	var rectangle_shape_2d: RectangleShape2D = shape_2d
+	var size: Vector2 = draw_control_position - position
+	rectangle_shape_2d.size = size.abs()
+	area_2d.position = size / 2.0
+	if size.x < 0.0:
+		name_label.position.x = size.x

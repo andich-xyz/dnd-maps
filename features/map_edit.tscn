@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://bjpc24cc86w1g"]
 
-[ext_resource type="Script" uid="uid://uxay75hbuwv4" path="res://features/input_handler/input_handler.gd" id="1_4n15s"]
 [ext_resource type="Script" uid="uid://ctephfyg00c0x" path="res://addons/cad_camera/cad_camera.gd" id="2_2nnx4"]
 [ext_resource type="Texture2D" uid="uid://c07bv1f07paq3" path="res://assets/terrain_textures/large_flagstone/large_flagstone_canvas_texture.tres" id="2_4ls5t"]
 [ext_resource type="Texture2D" uid="uid://brvh7s3rdvm00" path="res://assets/terrain_textures/grass/grass_canvas_texture.tres" id="2_lpyhu"]
@@ -94,18 +93,12 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_vkiml"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_grs04"]
-gradient = SubResource("Gradient_vkiml")
-
 [node name="MapEdit" type="Node2D" unique_id=1176245049]
+
+[node name="BackgroundBackout" parent="." unique_id=1499897231 instance=ExtResource("16_1qq6o")]
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1506038706]
 follow_viewport_enabled = true
-
-[node name="InputHandler" type="Node" parent="Controls" unique_id=303959964]
-script = ExtResource("1_4n15s")
 
 [node name="MouseUnderlight" type="PointLight2D" parent="Controls" unique_id=1856926101]
 scale = Vector2(10.21875, 10.21875)
@@ -211,10 +204,3 @@ shadow_filter = 2
 texture = SubResource("GradientTexture2D_mlh35")
 texture_scale = 6.39
 height = 115.0
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=760120527]
-position = Vector2(-219, 163)
-texture = SubResource("GradientTexture2D_grs04")
-texture_scale = 7.25
-
-[node name="BackgroundBackout" parent="." unique_id=1499897231 instance=ExtResource("16_1qq6o")]

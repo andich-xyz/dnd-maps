@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-InputHandler="*uid://uxay75hbuwv4"
+InputHandler="uid://uxay75hbuwv4"
 
 [display]
 
@@ -66,11 +66,16 @@ draw_rectangle={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://translation/translation.en.translation", "res://translation/translation.ru.translation")
+
 [layer_names]
 
 2d_physics/layer_1="UNDEFINED"
 2d_physics/layer_2="world"
 2d_physics/layer_3="obstacles"
+2d_physics/layer_4="controls"
 
 [physics]
 

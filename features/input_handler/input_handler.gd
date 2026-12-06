@@ -6,6 +6,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var current_mode: DisplayServer.WindowMode = DisplayServer.window_get_mode()
 		if not current_mode == DisplayServer.WindowMode.WINDOW_MODE_WINDOWED:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			get_viewport().set_input_as_handled()
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	get_viewport().set_input_as_handled()
+			get_viewport().set_input_as_handled()

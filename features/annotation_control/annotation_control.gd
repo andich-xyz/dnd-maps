@@ -13,6 +13,7 @@ var draw_position: Vector2:
 var action_indicator: Sprite2D
 var drawing: bool = false
 var undo_redo: UndoRedo = UndoRedo.new()
+var popup_panel: PopupPanel
 
 
 func _ready() -> void:
@@ -20,32 +21,41 @@ func _ready() -> void:
 	action_indicator.offset = Vector2(16.0, -16.0)
 	add_child(action_indicator)
 	action_indicator.hide()
+	
+	popup_panel = PopupPanel.new()
+	popup_panel.size.x = 200
+	popup_panel.popup_hide.connect(_on_popup_hide)
+	var v_box_container: VBoxContainer = VBoxContainer.new()
+	v_box_container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	popup_panel.add_child(v_box_container)
+	get_tree().root.add_child.call_deferred(popup_panel)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not drawing:
 		if event.is_action_pressed(&"draw_line"):
-			shape = AnnotationLine2D
-			action_indicator.texture = shape.get_icon()
-			action_indicator.visible = true
+			if shape == AnnotationLine2D:
+				abort_drawing()
+			else:
+				shape = AnnotationLine2D
+				action_indicator.texture = shape.get_icon()
+				action_indicator.visible = true
 		elif event.is_action_pressed(&"draw_circle"):
-			shape = AnnotationCircle2D
-			action_indicator.texture = shape.get_icon()
-			action_indicator.visible = true
+			if shape == AnnotationCircle2D:
+				abort_drawing()
+			else:
+				shape = AnnotationCircle2D
+				action_indicator.texture = shape.get_icon()
+				action_indicator.visible = true
 		elif event.is_action_pressed(&"draw_rectangle"):
-			shape = AnnotationRectangle2D
-			action_indicator.texture = shape.get_icon()
-			action_indicator.visible = true
+			if shape == AnnotationRectangle2D:
+				abort_drawing()
+			else:
+				shape = AnnotationRectangle2D
+				action_indicator.texture = shape.get_icon()
+				action_indicator.visible = true
 		elif event.is_action_pressed(&"ui_cancel") and shape:
-			shape = null
-			action_indicator.texture = null
-			action_indicator.visible = false
-			queue_redraw()
-	
-	if shape:
-		draw_position = get_world_mouse_position()
-		if grid and Input.is_key_pressed(KEY_CTRL):
-			draw_position = draw_position.snapped(Vector2(grid.cell_size, grid.cell_size))
+			abort_drawing()
 	
 	if event is InputEventMouseButton:
 		var mouse_button_event: InputEventMouseButton = event
@@ -55,12 +65,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				end_drawing(draw_position)
 	
-	
 	if event is InputEventMouseMotion:
 		if drawing and is_instance_valid(annotation_primitive_2d):
 			handle_drawing()
 		if shape:
 			action_indicator.position = get_world_mouse_position()
+			draw_position = get_world_mouse_position()
+			if grid and Input.is_key_pressed(KEY_CTRL):
+				draw_position = draw_position.snapped(Vector2(grid.cell_size, grid.cell_size))
 	
 	if not drawing:
 		return
@@ -116,16 +128,72 @@ func end_drawing(shape_draw_position: Vector2) -> void:
 	if not shape:
 		return
 	drawing = false
+	annotation_primitive_2d.clicked.connect(_on_annotation_primitive_2d_clicked, CONNECT_APPEND_SOURCE_OBJECT)
 	annotation_primitive_2d.draw_control_position = shape_draw_position
 	annotation_primitive_2d = shape.new()
 
 
 func abort_drawing() -> void:
-	drawing = false
-	undo_redo.undo()
+	shape = null
+	action_indicator.texture = null
+	action_indicator.visible = false
+	queue_redraw()
+	
+	if drawing:
+		drawing = false
+		undo_redo.undo()
 
 
 func get_world_mouse_position() -> Vector2:
 	if not is_instance_valid(get_viewport()):
 		return Vector2.ZERO
 	return get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_mouse_position()
+
+
+func _on_annotation_primitive_2d_clicked(clicked_primitive: AnnotationPrimitive2D) -> void:
+	abort_drawing()
+	popup_panel.position = get_viewport().get_mouse_position()
+	var v_box_container: VBoxContainer = popup_panel.get_child(0)
+	
+	popup_panel.size = Vector2.ZERO
+	
+	if popup_panel.visible:
+		v_box_container.add_spacer(false)
+	
+	var control: Control = clicked_primitive.build_controls(Vector2(0.0, 32.0))
+	v_box_container.add_child(control)
+	
+	popup_panel.show()
+
+
+func _on_popup_hide() -> void:
+	var color_picker_visible: bool
+	for child: Node in get_tree().get_nodes_in_group(&"annotation_color_picker_button"):
+		if child is ColorPickerButton:
+			var color_picker_button: ColorPickerButton = child
+			if color_picker_button.get_popup().visible:
+				color_picker_visible = true
+				break
+	
+	if color_picker_visible:
+		popup_panel.show.call_deferred()
+		return
+	
+	for child: Node in popup_panel.get_child(0).get_children():
+		child.queue_free()
+	popup_panel.hide()
+
+
+func _on_color_picker_button_color_changed(picker_color: Color, annotataion_pimitive: AnnotationPrimitive2D) -> void:
+	annotataion_pimitive.color = picker_color
+
+
+func _on_width_spin_box_value_changed(value: float, annotation_primitive: AnnotationPrimitive2D) -> void:
+	if value <= 0:
+		annotation_primitive.width = -1.0
+		return
+	annotation_primitive.width = value
+
+
+func _on_name_line_edit_text_changed(text: String, annotation_primitive: AnnotationPrimitive2D) -> void:
+	annotation_primitive.annotation_name = text

@@ -1134,14 +1134,14 @@ scale = Vector2(1.826, 1.826)
 sprite_frames = SubResource("SpriteFrames_mlh35")
 animation = &"fire_1"
 autoplay = "fire_1"
-frame_progress = 0.6584507
+frame_progress = 0.9804721
 metadata/_edit_lock_ = true
 
 [node name="FlickeringLight2D" type="PointLight2D" parent="." unique_id=873691125]
 unique_name_in_owner = true
 scale = Vector2(1.6133333, 1.6133333)
 color = Color(1, 0.5123334, 0.23000002, 1)
-energy = 2.3544307
+energy = 2.1936777
 range_item_cull_mask = 7
 shadow_enabled = true
 shadow_filter = 2
@@ -1161,5 +1161,4 @@ libraries/ = SubResource("AnimationLibrary_siyls")
 unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=942525731]
-visible = false
 shape = SubResource("CircleShape2D_mlh35")
