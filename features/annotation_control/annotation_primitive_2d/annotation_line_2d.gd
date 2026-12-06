@@ -11,3 +11,7 @@ func _draw() -> void:
 		width,
 		true if width > 0.0 else false
 	)
+
+
+static func get_icon() -> Texture2D:
+	return preload("uid://rymg6xemed65")

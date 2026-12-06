@@ -14,6 +14,10 @@ extends Node2D
 @abstract func _draw() -> void
 
 
+static func get_icon() -> Texture2D:
+	return
+
+
 func set_draw_control_position(_draw_control_position:  Vector2) -> void:
 	draw_control_position = _draw_control_position
 	queue_redraw()

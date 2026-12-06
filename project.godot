@@ -27,7 +27,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/cad_camera/plugin.cfg", "res://addons/gd_macros/plugin.cfg")
+enabled=PackedStringArray("res://addons/cad_camera/plugin.cfg", "res://addons/editor_icon_inspector/plugin.cfg", "res://addons/gd_macros/plugin.cfg")
 
 [gui]
 
